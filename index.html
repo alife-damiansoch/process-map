@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFI Ireland – Probate Advancement Process Flow</title>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose',
+    theme: 'base'
+  });
+</script>
+
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fb;
+  }
+  .diagram-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: auto;
+  }
+  .mermaid {
+    min-width: 1200px;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Probate Finance Ireland – Probate Advancement Process Flow</h2>
+
+<div class="diagram-container">
+<div class="mermaid">
+
+%%{init: 
+{'theme': 'mc', 
+'themeVariables': 
+    {'noteBkgColor': '#d8dbe3', 
+    'noteBorderColor': '#999999', 
+    'noteTextColor': '#333333', 
+    'actorBkg': '#a0c8eb', 
+    'actorBorder': '#999999', 
+    'actorTextColor': '#333333', 
+    'actorLineColor': '#a0c8eb',
+    'labelBoxBkgColor': '#f5f5f5', 
+    'labelBoxBorderColor': '#999999',
+    'signalColor': '#5a1a1a',
+    'signalTextColor': '#5a1a1a',
+    'altSectionBkgColor': '#f8f8f8'}}}%%
+
+sequenceDiagram
+autonumber
+
+participant PO as 🏛️ Probate Office
+participant SOL as ⚖️ Solicitor
+participant BEN as 👥 Beneficiaries /<br/>Executors
+participant PFI as 🟢 PFI Ireland
+participant PA as 🔵 Pepper Advantage
+participant GS as 🏦 GS
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 1: INITIATION & ENQUIRY
+
+SOL ->> PO: Submit SA2 Form
+PO ->> SOL: Issue Notice of Acknowledgement<br/>and SA2 Summary
+BEN ->> SOL: Enquire about probate advancement services
+SOL ->> BEN: Explain PFI services, terms and process
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 2: INITIAL APPLICATION & DOCUMENTATION
+
+SOL ->> PFI: Upload SA2, Notice, and Will
+PFI ->> PFI: Review service request
+PFI ->> SOL: Issue mandatory questions
+SOL ->> PFI: Submit completed questions
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 3: DUE DILIGENCE & COMPLIANCE CHECKS
+
+PFI ->> PFI: Compliance review & screening
+PFI ->> PFI: Verify Central Credit Register
+
+alt All compliance checks passed
+    Note over PFI: Proceed to Phase 4
+else Issues identified
+    PFI ->> SOL: Request clarification or decline
+end
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 4: DOCUMENT COLLECTION
+
+PFI ->> SOL: Issue solicitor pack
+SOL ->> BEN: Request signatures
+BEN ->> SOL: Return executed documents
+SOL ->> PFI: Submit completed solicitor pack
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 5: PFI REVIEW & DECISION
+
+PFI ->> PFI: Conduct comprehensive review
+
+alt Application approved
+    PFI ->> PA: Submit to Pepper Advantage
+else Application declined
+    PFI ->> SOL: Issue decline notification
+    SOL ->> BEN: Notify beneficiaries
+end
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 6: PEPPER ADVANTAGE REVIEW
+
+PA ->> PA: Independent due diligence
+
+alt Approved
+    PA ->> BEN: Issue Letter of Offer
+    BEN ->> PA: Execute Offer
+    PA ->> BEN: Issue Advancement Agreement
+    BEN ->> PA: Execute Agreement
+else Additional info or decline
+    PA ->> PFI: Request clarification or decline
+    PFI ->> SOL: Communicate outcome
+    SOL ->> BEN: Communicate outcome
+end
+end
+
+rect rgb(252, 253, 255)
+Note over PO, GS: 📌 PHASE 7: FUNDING
+
+PA ->> GS: Submit weekly funding report
+GS ->> PA: Confirm funds (5–7 days)
+PA ->> SOL: Transfer funds to trust account
+SOL ->> BEN: Distribute funds
+end
+
+Note over PO, GS: 🔁 Lifecycle Management continues to Month 36 (see monitoring workflow)
+
+</div>
+</div>
+
+</body>
+</html>
